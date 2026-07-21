@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>GsspInfoDlg</class>
+ <widget class="QDialog" name="GsspInfoDlg">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>750</width><height>500</height></rect></property>
+  <property name="windowTitle"><string>GSSP Info</string></property>
+  <property name="windowIcon"><iconset resource="../hla.qrc"><normaloff>:/png/images/about.png</normaloff>:/png/images/about.png</iconset></property>
+  <layout class="QVBoxLayout" name="mainLayout"><property name="leftMargin"><number>8</number></property><property name="topMargin"><number>8</number></property><property name="rightMargin"><number>8</number></property><property name="bottomMargin"><number>8</number></property><property name="spacing"><number>8</number></property><item><layout class="QHBoxLayout" name="row1"><property name="spacing"><number>8</number></property><item><widget class="QLabel" name="label"><property name="text"><string>Sample Name:</string></property></widget></item><item><widget class="QLineEdit" name="lineEdit_Name"><property name="readOnly">
+    <bool>false</bool>
+   </property><property name="enabled">
+    <bool>false</bool>
+   </property><property name="minimumWidth"><number>180</number></property></widget></item><item><spacer name="s1"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QLabel" name="label_2"><property name="text"><string>GSSP Recommened:</string></property></widget></item><item><widget class="QLineEdit" name="lineEdit_Recommened"><property name="enabled">
+    <bool>false</bool>
+   </property><property name="minimumWidth"><number>220</number></property></widget></item></layout></item><item><layout class="QHBoxLayout" name="row2"><property name="spacing"><number>8</number></property><item><widget class="QLabel" name="label_3"><property name="text"><string>Available GSSPs:</string></property></widget></item><item><spacer name="s2"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QLabel" name="label_4"><property name="text"><string>GSSP Set By User:</string></property></widget></item><item><widget class="QLineEdit" name="lineEdit_User"><property name="minimumWidth"><number>260</number></property></widget></item></layout></item><item><widget class="QTableWidget" name="tableWidget" /></item><item><widget class="QTableWidget" name="tableWidget_2" /></item><item><layout class="QHBoxLayout" name="btnRow"><property name="spacing"><number>8</number></property><item><spacer name="s3"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="btnDefault"><property name="text"><string>Save Default</string></property></widget></item><item><widget class="QPushButton" name="btnUser"><property name="text"><string>Save User</string></property></widget></item><item><widget class="QPushButton" name="btnExit"><property name="text"><string>Exit</string></property></widget></item></layout></item></layout>
+ </widget>
+ <resources><include location="../hla.qrc" /></resources>
+ <connections />
+</ui>

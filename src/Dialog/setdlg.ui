@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>SetDlg</class>
+ <widget class="QDialog" name="SetDlg">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>300</width><height>200</height></rect></property>
+  <property name="windowTitle"><string>Setting</string></property>
+  <property name="windowIcon"><iconset resource="../hla.qrc"><normaloff>:/png/images/about.png</normaloff>:/png/images/about.png</iconset></property>
+  <layout class="QVBoxLayout" name="mainLayout"><property name="leftMargin"><number>10</number></property><property name="topMargin"><number>10</number></property><property name="rightMargin"><number>10</number></property><property name="bottomMargin"><number>10</number></property><property name="spacing"><number>8</number></property><item><layout class="QHBoxLayout" name="row1"><property name="spacing"><number>8</number></property><item><widget class="QLabel" name="label"><property name="text"><string>Show Perfect Match Only :</string></property></widget></item><item><spacer name="s1"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QCheckBox" name="checkBox"><property name="checked">
+    <bool>true</bool>
+   </property><property name="text">
+    <string />
+   </property></widget></item></layout></item><item><layout class="QHBoxLayout" name="row2"><property name="spacing"><number>8</number></property><item><widget class="QLabel" name="labelQualThreshold"><property name="text"><string>Quality Threshold (0-40) :</string></property></widget></item><item><spacer name="s2"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QSpinBox" name="spinBoxQualThreshold"><property name="value">
+    <number>20</number>
+   </property><property name="maximum">
+    <number>40</number>
+   </property><property name="minimum">
+    <number>0</number>
+   </property><property name="maximumWidth"><number>70</number></property></widget></item></layout></item><item><layout class="QHBoxLayout" name="row3"><property name="spacing"><number>8</number></property><item><widget class="QLabel" name="labelFThreshold"><property name="text"><string>Heterozygous Signal Ratio (0.1-0.9) :</string></property></widget></item><item><spacer name="s3"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QDoubleSpinBox" name="doubleSpinBoxFThreshold"><property name="value">
+    <double>0.300000000000000</double>
+   </property><property name="singleStep">
+    <double>0.050000000000000</double>
+   </property><property name="maximum">
+    <double>0.900000000000000</double>
+   </property><property name="minimum">
+    <double>0.100000000000000</double>
+   </property><property name="decimals">
+    <number>2</number>
+   </property><property name="maximumWidth"><number>70</number></property></widget></item></layout></item><item><spacer name="vfill"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item><item><layout class="QHBoxLayout" name="buttonRow"><property name="spacing"><number>8</number></property><item><widget class="QPushButton" name="btnReset"><property name="text"><string>Reset</string></property></widget></item><item><spacer name="s4"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="btnSave"><property name="text"><string>Save</string></property></widget></item><item><spacer name="s5"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="btnExit"><property name="text"><string>Exit</string></property></widget></item></layout></item></layout>
+ </widget>
+ <resources><include location="../hla.qrc" /></resources>
+ <connections />
+</ui>

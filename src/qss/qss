@@ -1,0 +1,229 @@
+/* ============================================================================
+ * SOAPTyping 全局样式
+ *
+ * 原则：这是一款看图判读的工具，屏幕上唯一该抢眼的是数据本身——峰图的四色轨迹、
+ * 对齐表的语义行色、错配的红色标记。因此外壳(工具栏/滚动条/表头/分隔条)一律压低
+ * 存在感，用中性灰和克制的留白，把注意力让给数据。
+ *
+ * ⚠ 两条硬约束，改这个文件前务必先读：
+ *
+ * 1) 不要给固定尺寸的控件加 padding / min-width / 增大 font-size。
+ *    本项目 14 个 .ui 里有 12 个是零布局、纯绝对定位(Qt Designer 拖出来的)，
+ *    按钮宽度全部写死(如 openfiledialog 的 "Delete Selected" 只有 121px)。
+ *    padding 会挤压内容区，固定宽度撑不开 → 文字直接被裁断。
+ *    要留呼吸感只能改 .ui 里的宽度，或先把该对话框改成布局管理器。
+ *
+ * 2) 不要给 QTableView::item 设置 background/color(:selected 除外)。
+ *    对齐表每行的颜色由 C++ 通过 item 的 Background/ForegroundRole 设置
+ *    (见 BaseAlignTableWidget 的 alignRows())，一旦样式表接管 ::item，
+ *    Qt 会改用样式表的值，那些语义色会全部失效。
+ * ============================================================================ */
+
+/* ---------- 基础配色 ----------
+ * 边框 #E0E0E0，次级文字 #8B8B8B，强调色沿用原有的选中黄 */
+
+/* ---------- 工具栏 ---------- */
+QToolBar {
+    background: #FAFAFA;
+    border: none;
+    border-bottom: 1px solid #E0E0E0;
+    spacing: 2px;
+    padding: 3px 4px;
+}
+QToolBar::separator {
+    background: #E0E0E0;
+    width: 1px;
+    margin: 4px 6px;
+}
+QToolButton {
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 2px;
+}
+QToolButton:hover {
+    background: #ECECEC;
+    border-color: #DCDCDC;
+}
+QToolButton:pressed, QToolButton:checked {
+    background: #DCDCDC;
+    border-color: #C8C8C8;
+}
+QToolButton:disabled {
+    opacity: 0.4;
+}
+
+/* ---------- 菜单栏 ---------- */
+QMenuBar {
+    background: #FAFAFA;
+    border-bottom: 1px solid #E0E0E0;
+}
+QMenuBar::item {
+    padding: 4px 10px;
+    background: transparent;
+    border-radius: 4px;
+}
+QMenuBar::item:selected {
+    background: #E4E4E4;
+}
+QMenu {
+    background: #FFFFFF;
+    border: 1px solid #D8D8D8;
+    padding: 4px;
+}
+QMenu::item {
+    padding: 5px 24px 5px 20px;
+    border-radius: 4px;
+}
+QMenu::item:selected {
+    background: #E4E4E4;
+}
+QMenu::item:disabled {
+    color: #B4B4B4;
+}
+QMenu::separator {
+    height: 1px;
+    background: #E8E8E8;
+    margin: 4px 8px;
+}
+
+/* ---------- 表格 ---------- */
+QTableWidget {
+    font-size: 9pt;
+    border: 1px solid #E0E0E0;
+    gridline-color: #EFEFEF;
+}
+/* 选中列：半透明黄，保证下层的语义行色仍可辨认 */
+QTableView::item:selected {
+    color: black;
+    background: rgba(255, 255, 0, 127);
+}
+QTableWidget QHeaderView::section {
+    background-color: #FCFCFC;
+    color: #4D4D4D;
+    font-size: 10pt;
+    font-weight: bold;
+    border: none;
+    border-right: 1px solid #ECECEC;
+    border-bottom: 1px solid #E0E0E0;
+    padding: 2px 0;
+}
+
+/* ---------- 样品树 ---------- */
+QTreeWidget {
+    /* macOS 默认是 .AppleSystemUIFont 13pt(文字高 16px)。文件名很长，略缩以少截断，
+       但别缩过头：9pt 只有 11px 高，掉了三成，读起来吃力。11pt 为 13px。 */
+    font-size: 11pt;
+    border: 1px solid #E0E0E0;
+    outline: none;          /* 去掉选中时的虚线焦点框 */
+}
+QTreeWidget::item {
+    padding: 3px 2px;       /* 只调间距，不碰配色，避免覆盖图标行的语义色 */
+    border-radius: 3px;
+}
+QTreeWidget::item:hover {
+    background: #F2F2F2;
+}
+QTreeWidget::item:selected {
+    color: black;
+    background: rgba(100%, 100%, 0%, 50%);
+    border: 1px solid #D3D3D3;
+}
+
+/* ---------- 滚动条：细、无按钮、不用时隐入背景 ---------- */
+QScrollBar:horizontal {
+    background: transparent;
+    height: 11px;
+    margin: 0;
+}
+QScrollBar:vertical {
+    background: transparent;
+    width: 11px;
+    margin: 0;
+}
+QScrollBar::handle:horizontal {
+    background: #C6C6C6;
+    border-radius: 5px;
+    min-width: 28px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: #C6C6C6;
+    border-radius: 5px;
+    min-height: 28px;
+    margin: 2px;
+}
+QScrollBar::handle:hover {
+    background: #A8A8A8;
+}
+QScrollBar::add-line, QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+}
+QScrollBar::add-page, QScrollBar::sub-page {
+    background: transparent;
+}
+
+/* ---------- 分隔条 ---------- */
+QSplitter::handle {
+    background: #E8E8E8;
+}
+QSplitter::handle:horizontal { width: 4px; }
+QSplitter::handle:vertical   { height: 4px; }
+QSplitter::handle:hover {
+    background: #CFCFCF;
+}
+
+/* ---------- 按钮 ----------
+ * 对话框已改为布局管理器，按钮可按"内容 + 内边距"自然成形，故这里给统一的
+ * 内边距与最小宽度。唯一例外是 updatedatadlg 的标签页内部仍是绝对定位——
+ * 它若出现裁字，应把那个对话框补上布局，而不是把这里的 padding 去掉。 */
+QPushButton {
+    background: #FCFCFC;
+    border: 1px solid #D0D0D0;
+    border-radius: 5px;
+    padding: 4px 12px;
+    min-width: 56px;
+}
+QPushButton:hover  { background: #F2F2F2; }
+QPushButton:pressed{ background: #E4E4E4; }
+QPushButton:disabled {
+    color: #B4B4B4;
+    background: #F7F7F7;
+    border-color: #E4E4E4;
+}
+
+/* ---------- 输入框 ---------- */
+QLineEdit {
+    border: 1px solid #D0D0D0;
+    border-radius: 4px;
+    padding: 0 3px;   /* 同样是固定宽度控件，内边距取最小值，仅避免文字贴边 */
+    background: #FFFFFF;
+    selection-background-color: rgba(255, 255, 0, 127);
+    selection-color: black;
+}
+QLineEdit:focus {
+    border-color: #9CB8D8;
+}
+QLineEdit:read-only {
+    background: #F7F7F7;
+    color: #6E6E6E;
+}
+
+/* ---------- 进度条 ---------- */
+QProgressBar {
+    text-align: center;
+    border: 1px solid #E0E0E0;
+    border-radius: 4px;
+    background: #F5F5F5;
+    height: 14px;
+}
+QProgressBar::chunk {
+    background: #7FB2E5;
+    border-radius: 3px;
+}
+
+/* ---------- 状态栏 ---------- */
+QLabel#statusbarright {
+    font-size: 12pt;
+    color: #8B8B8B;
+}
